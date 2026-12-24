@@ -1,19 +1,9 @@
 class Solution {
-    public boolean bfs(List<Integer>[] graph, int u, int v, int n){
-        boolean[] vis = new boolean[n + 1];
-        Queue<Integer> q = new LinkedList<>();
-        q.offer(u);
+    public boolean dfs(List<Integer>[] graph, int u, int v, int n, boolean[] vis){
+        if(u == v) return true;
         vis[u] = true;
-        while(!q.isEmpty()){
-            int cur = q.poll();
-            if(cur == v) return true;
-            vis[cur] = true;
-            for(int neigh : graph[cur]){
-                if(!vis[neigh]){
-                    vis[neigh] = true;
-                    q.offer(neigh);
-                }
-            }
+        for(int neigh : graph[u]){
+            if(!vis[neigh] && dfs(graph, neigh, v, n, vis)) return true;
         }
         return false;
     }
@@ -26,7 +16,8 @@ class Solution {
         for(int[] edge : edges){
             int u = edge[0];
             int v = edge[1];
-            if(bfs(graph, u, v, n)){
+            boolean[] vis = new boolean[n + 1];
+            if(dfs(graph, u, v, n, vis)){
                 return edge;
             }
             graph[u].add(v);
