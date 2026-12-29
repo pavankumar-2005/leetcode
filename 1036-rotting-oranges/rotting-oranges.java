@@ -37,15 +37,15 @@ class Solution {
             time++;
             if(fc == 0)break;
         }
-        boolean flag = true;
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-                if (grid[i][j] == 1) {
-                    flag = false;
-                    break;
-                }
-            }
-        }
-        return flag == false ? -1 : time;
+        // boolean flag = true;
+        // for (int i = 0; i < n; i++) {
+        //     for (int j = 0; j < m; j++) {
+        //         if (grid[i][j] == 1) {
+        //             flag = false;
+        //             break;
+        //         }
+        //     }
+        // }
+        return fc != 0 ? -1 : time;
     }
 }
